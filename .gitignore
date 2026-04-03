@@ -1,0 +1,126 @@
+# =============================================
+# WARroom .gitignore
+# frontend(React) + backend(Spring Boot)
+# + ml-server(FastAPI) + data-pipeline(Python)
+# =============================================
+
+
+# ==================
+# 환경변수 & 시크릿
+# ==================
+.env
+.env.local
+.env.development
+.env.production
+*.env
+secrets/
+
+
+# ==================
+# Frontend (React + Vite)
+# ==================
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+frontend/.eslintcache
+
+
+# ==================
+# Backend (Spring Boot / Gradle)
+# ==================
+backend/.gradle/
+backend/build/
+backend/out/
+backend/bin/
+backend/.idea/
+backend/*.iml
+backend/gradle/wrapper/gradle-wrapper.jar
+
+# application 설정 (민감 정보 포함 가능)
+backend/src/main/resources/application-prod.yml
+backend/src/main/resources/application-local.yml
+
+
+# ==================
+# ML Server (FastAPI / Python)
+# ==================
+ml-server/__pycache__/
+ml-server/**/__pycache__/
+ml-server/*.pyc
+ml-server/*.pyo
+ml-server/.venv/
+ml-server/venv/
+ml-server/.pytest_cache/
+ml-server/.mypy_cache/
+
+# 학습된 모델 파일 (용량 크므로 제외, 별도 스토리지 관리)
+ml-server/trained_models/*.pkl
+ml-server/trained_models/*.joblib
+ml-server/trained_models/*.model
+
+# Jupyter 체크포인트
+ml-server/notebooks/.ipynb_checkpoints/
+ml-server/notebooks/**/.ipynb_checkpoints/
+
+
+# ==================
+# Data Pipeline (Python)
+# ==================
+data-pipeline/__pycache__/
+data-pipeline/**/__pycache__/
+data-pipeline/*.pyc
+data-pipeline/.venv/
+data-pipeline/venv/
+
+# 크롤링 임시 데이터 & 로그
+data-pipeline/data/
+data-pipeline/logs/
+data-pipeline/*.log
+
+
+# ==================
+# Docker
+# ==================
+# docker-compose override (로컬 전용 설정)
+docker-compose.override.yml
+
+
+# ==================
+# IDE & 에디터
+# ==================
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+
+# ==================
+# OS & 기타
+# ==================
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
